@@ -175,20 +175,25 @@ export function Analytics() {
             </div>
 
             <div className="languages">
-                {(stats.languages ?? []).map((language) => (
-                    <div className="language-row" key={language.name}>
-                        <div>
-                            <span>{language.name}</span>
-                            <strong>{language.percentage.toFixed(1)}%</strong>
+                {(stats.languages ?? []).map((language, index) => {
+                    const percent = language.percentage ?? 0;
+                    
+                    return (
+                        <div className="language-row" key={language.name || index}>
+                            <div>
+                                <span>{language.name}</span>
+                                {/* Используем безопасную переменную percent */}
+                                <strong>{percent.toFixed(1)}%</strong>
+                            </div>
+                            <div className="language-track">
+                                <div
+                                    className="language-fill"
+                                    style={{ width: `${percent}%` }}
+                                />
+                            </div>
                         </div>
-                        <div className="language-track">
-                            <div
-                                className="language-fill"
-                                style={{ width: `${language.percentage}%` }}
-                            />
-                        </div>
-                    </div>
-                ))}
+                    );
+                })}
             </div>
 
             <p className="data-updated">
