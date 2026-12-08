@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
-import { OrbitControls, STLLoader } from "three/examples/jsm/Addons.js";
+import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import { STLLoader } from "three/examples/jsm/loaders/STLLoader.js";
 
 export function Skyline() {
     const containerRef = useRef<HTMLDivElement>(null);
@@ -56,8 +57,10 @@ export function Skyline() {
 
         const loader = new STLLoader();
 
+        const modelPath = `${import.meta.env.BASE_URL}skyline.stl`;
+
         loader.load(
-            "/skyline.stl",
+            modelPath,
             (geometry) => {
                 geometry.computeVertexNormals();
                 geometry.center();
