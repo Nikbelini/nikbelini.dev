@@ -16,7 +16,7 @@ function App() {
         <Hero />
         <Terminal />
         <Analytics />
-        <Skyline />
+        {/* <Skyline /> */}
         <Projects />
         <Publications />
       </main>
