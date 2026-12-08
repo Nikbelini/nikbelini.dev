@@ -2,7 +2,7 @@ import { ArrowUpRight, BookOpen, FlaskConical } from "lucide-react";
 import { publications } from "../data/publications";
 
 
-export function Publicsations() {
+export function Publications() {
     return (
         <section className="section" id="research">
             <div className="section-heading">
