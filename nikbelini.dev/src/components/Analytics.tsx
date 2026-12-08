@@ -77,6 +77,8 @@ export function Analytics() {
     }, []);
 
     const totals = stats.totals ?? fallback.totals!;
+    const contributionsList = Array.isArray(stats.contributions) 
+        ? stats.contributions : [];
 
     const metrics = [
         {
@@ -106,7 +108,10 @@ export function Analytics() {
         },
     ];
 
-    const contributions = stats.contributions ?? [];
+    const totalContributions = contributionsList.reduce(
+        (sum, day) => sum + (day.count || 0),
+        0
+    );
 
     return (
         <section className="section" id="analytics">
@@ -138,15 +143,12 @@ export function Analytics() {
                 <div className="card-topline">
                     <h3>Contribution Activity</h3>
                     <span>
-                        {contributions.reduce(
-                            (sum, day) => sum + day.count,
-                            0
-                        )} contributions
+                        {loading ? "..." : `${totalContributions} contributions`}
                     </span>
                 </div>
 
                 <div className="heatmap">
-                    {contributions.slice(-364).map((day) => {
+                    {contributionsList.slice(-364).map((day) => {
                         const intensity = Math.min(day.count, 4);
 
                         return (

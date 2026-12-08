@@ -25,7 +25,7 @@ export function Projects() {
             <p>{project.description}</p>
 
             <div className="project-tags">
-              {project.tags.map((tag) => (
+              {project.tags?.map((tag) => (
                 <span key={tag}>{tag}</span>
               ))}
             </div>

@@ -2,7 +2,7 @@ import { Navbar } from "./components/Navbar";
 import { Hero } from "./components/Hero";
 import { Terminal } from "./components/Terminal";
 import { Analytics } from "./components/Analytics";
-// import { Skyline } from "./components/Skyline";
+import { Skyline } from "./components/Skyline";
 import { Projects } from "./components/Projects";
 import { Publications } from "./components/Publications";
 import { Footer } from "./components/Footer";
@@ -16,7 +16,7 @@ function App() {
         <Hero />
         <Terminal />
         <Analytics />
-        {/* <Skyline /> */}
+        <Skyline />
         <Projects />
         <Publications />
       </main>

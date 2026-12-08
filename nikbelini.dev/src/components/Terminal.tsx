@@ -48,7 +48,7 @@ const commands: Record<string, () => string[]> = {
     projects: () => [
         ...projects.map(
             (project, index) =>
-                `${index + 1}. ${project.name} — ${project.tags.join(", ")}`
+                `${index + 1}. ${project.name} — ${project.tags?.join(", ")}`
         ),
     ],
 
