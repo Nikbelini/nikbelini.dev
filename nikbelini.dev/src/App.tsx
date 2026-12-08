@@ -6,7 +6,6 @@ import { Skyline } from "./components/Skyline";
 import { Projects } from "./components/Projects";
 import { Publications } from "./components/Publications";
 import { Footer } from "./components/Footer";
-import './App.css'
 
 function App() {
   return (
